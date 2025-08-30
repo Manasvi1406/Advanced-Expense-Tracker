@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>💰 Advanced Expense Tracker</h1>
+
+    <!-- Section Buttons -->
+    <div class="section-header">
+      <button onclick="showSection('manage')">Manage Expenses</button>
+      <button onclick="showSection('filter')">Filter Expenses</button>
+    </div>
+
+    <!-- Manage Expenses Section -->
+    <div id="manage" class="section">
+      <h2>Manage Expenses</h2>
+      <form id="expenseForm">
+        <input type="text" id="title" placeholder="Expense Title" required>
+        <input type="number" id="amount" placeholder="Amount" required>
+        <select id="category">
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Bills">Bills</option>
+          <option value="Other">Other</option>
+        </select>
+        <button type="submit">Add Expense</button>
+      </form>
+
+      <!-- Expenses Table -->
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="expenseList"></tbody>
+      </table>
+
+      <!-- Delete All -->
+      <div class="delete-all">
+        <button id="deleteAllBtn">Delete All Expenses</button>
+      </div>
+
+      <!-- Total -->
+      <div class="total" id="totalAmount">Total: $0</div>
+
+      <!-- Charts -->
+      <div class="charts">
+        <h2>Expense Analysis</h2>
+        <canvas id="categoryChart"></canvas>
+        <canvas id="trendChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Filter Expenses Section -->
+    <div id="filter" class="section hidden">
+      <h2>Filter Expenses</h2>
+      <form id="filterForm">
+        <select id="filterCategory">
+          <option value="All">All Categories</option>
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Bills">Bills</option>
+          <option value="Other">Other</option>
+        </select>
+        <button type="submit">Apply Filter</button>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Amount</th>
+            <th>Category</th>
+          </tr>
+        </thead>
+        <tbody id="filterResults"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
